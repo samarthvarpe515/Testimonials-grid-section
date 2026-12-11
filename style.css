@@ -1,0 +1,174 @@
+:root {
+  --violet: hsl(263, 55%, 52%);
+  --violet-light: hsl(264, 82%, 80%);
+  --grayish-blue-dark: hsl(217, 19%, 35%);
+  --blackish-blue: hsl(219, 29%, 14%);
+  --white: hsl(0, 0%, 100%);
+  --light-grayish-blue: hsl(214, 17%, 92%);
+  --fs-body: 0.8125rem;
+  --fs-headline: 1.25rem;
+  --radius: 0.5rem;
+  --shadow: 2.5rem 3.75rem 3.125rem -2.9rem rgba(72, 85, 106, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 2rem;
+  padding: 4.5rem 1.5rem 2rem;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  background-color: var(--light-grayish-blue);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Mobile first: 1 column */
+.testimonials {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 69.375rem;
+}
+
+.card {
+  position: relative;
+  padding: 1.625rem 2rem 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background-color: var(--white);
+  color: var(--grayish-blue-dark);
+  isolation: isolate;
+}
+
+.card__author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.card__avatar {
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.card__name {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.card__status {
+  opacity: 0.5;
+}
+.card__headline {
+  font-size: var(--fs-headline);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.card__quote {
+  opacity: 0.7;
+}
+
+.card--daniel {
+  background-color: var(--violet);
+  color: var(--white);
+}
+.card--daniel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 1.5rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  background: url("./images/bg-pattern-quotation.svg") no-repeat center /
+    contain;
+  z-index: -1;
+}
+.card--daniel .card__avatar {
+  border-color: var(--violet-light);
+}
+.card--jonathan {
+  background-color: var(--grayish-blue-dark);
+  color: var(--white);
+}
+.card--patrick {
+  background-color: var(--blackish-blue);
+  color: var(--white);
+}
+.card--patrick .card__avatar {
+  border-color: var(--violet);
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 40em) {
+  .testimonials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card--daniel,
+  .card--patrick {
+    grid-column: span 2;
+  }
+}
+
+/* Desktop: 4 columns, 2 rows */
+@media (min-width: 64em) {
+  body {
+    padding-block: 2rem;
+  }
+  .testimonials {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "daniel   daniel  jonathan kira"
+      "jeanette patrick patrick  kira";
+    gap: 1.875rem;
+  }
+  .card--daniel {
+    grid-area: daniel;
+  }
+  .card--jonathan {
+    grid-area: jonathan;
+  }
+  .card--jeanette {
+    grid-area: jeanette;
+  }
+  .card--patrick {
+    grid-area: patrick;
+  }
+  .card--kira {
+    grid-area: kira;
+  }
+  .card--daniel::after {
+    right: 5rem;
+  }
+}
+
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--grayish-blue-dark);
+}
+.attribution a {
+  color: var(--violet);
+}
